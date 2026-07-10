@@ -19,3 +19,14 @@ obj/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# Ignore API Logs
+Logs/
+**/Logs/
+
+# Ignore uploaded employee photos
+wwwroot/uploads/
+**/wwwroot/uploads/
+
+# Development settings
+appsettings.Development.json
