@@ -18,19 +18,33 @@ public class ExceptionMiddleware
         {
             await _next(context);
         }
+        //catch (Exception ex)
+        //{
+        //    context.Response.StatusCode = 500;
+        //    context.Response.ContentType = "application/json";
+
+        //    var response = new ApiResponse<string>
+        //    {
+        //        Success = false,
+        //        Message = ex.Message
+        //    };
+
+        //    await context.Response.WriteAsync(
+        //        JsonSerializer.Serialize(response));
+        //}
+
         catch (Exception ex)
         {
             context.Response.StatusCode = 500;
             context.Response.ContentType = "application/json";
 
-            var response = new ApiResponse<string>
+            await context.Response.WriteAsJsonAsync(new
             {
                 Success = false,
-                Message = ex.Message
-            };
-
-            await context.Response.WriteAsync(
-                JsonSerializer.Serialize(response));
+                Message = ex.Message,
+                InnerException = ex.InnerException?.Message,
+                StackTrace = ex.StackTrace
+            });
         }
     }
 }

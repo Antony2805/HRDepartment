@@ -26,4 +26,6 @@ public class Designation : BaseEntity
     public string? Description { get; set; }
 
     public Department? Department { get; set; }
+
+    public bool IsActive { get; set; }
 }

@@ -1,7 +1,8 @@
-﻿using HRDepartment.Application.DTOs.Designation;
+﻿using HRDepartment.Application.Common;
+using HRDepartment.Application.DTOs.Designation;
 using HRDepartment.Application.Interfaces;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace HRDepartment.API.Controllers;
 
@@ -21,20 +22,33 @@ public class DesignationController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var data = await _designationService.GetAllAsync();
-        return Ok(data);
+        var designations =
+            await _designationService.GetAllAsync();
+
+        return Ok(new ApiResponse<IEnumerable<DesignationDto>>
+        {
+            Success = true,
+            Message = "Designation List",
+            Data = designations
+        });
     }
 
     [Authorize]
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var data = await _designationService.GetByIdAsync(id);
+        var designation =
+            await _designationService.GetByIdAsync(id);
 
-        if (data == null)
+        if (designation == null)
             return NotFound();
 
-        return Ok(data);
+        return Ok(new ApiResponse<DesignationDto>
+        {
+            Success = true,
+            Message = "Designation Found",
+            Data = designation
+        });
     }
 
     [Authorize(Roles = "Admin")]
@@ -43,10 +57,11 @@ public class DesignationController : ControllerBase
     {
         await _designationService.CreateAsync(dto);
 
-        return Ok(new
+        return Ok(new ApiResponse<string>
         {
             Success = true,
-            Message = "Designation created successfully."
+            Message = "Designation created successfully.",
+            Data = "Success"
         });
     }
 
@@ -56,10 +71,11 @@ public class DesignationController : ControllerBase
     {
         await _designationService.UpdateAsync(dto);
 
-        return Ok(new
+        return Ok(new ApiResponse<string>
         {
             Success = true,
-            Message = "Designation updated successfully."
+            Message = "Designation updated successfully.",
+            Data = "Updated"
         });
     }
 
@@ -69,10 +85,11 @@ public class DesignationController : ControllerBase
     {
         await _designationService.DeleteAsync(id);
 
-        return Ok(new
+        return Ok(new ApiResponse<string>
         {
             Success = true,
-            Message = "Designation deleted successfully."
+            Message = "Designation deleted successfully.",
+            Data = "Deleted"
         });
     }
 }

@@ -57,10 +57,30 @@ public class EmployeeController : ControllerBase
         });
     }
 
-    [Authorize(Roles = "Admin")]
+    //[Authorize(Roles = "Admin")]
+    //[HttpPost]
+    //public async Task<IActionResult> Create(CreateEmployeeDto dto)
+    //{
+    //    await _employeeService.CreateAsync(dto);
+
+    //    return Ok(new
+    //    {
+    //        Success = true,
+    //        Message = "Employee created successfully."
+    //    });
+    //}
+
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Create(CreateEmployeeDto dto)
     {
+        var authHeader = Request.Headers["Authorization"].ToString();
+
+        if (string.IsNullOrEmpty(authHeader))
+        {
+            return Unauthorized("Authorization header missing");
+        }
+
         await _employeeService.CreateAsync(dto);
 
         return Ok(new

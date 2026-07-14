@@ -1,0 +1,65 @@
+﻿@model HRDepartment.Web.Models.EmployeeViewModel
+
+<h2>Edit Employee</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input asp-for="EmployeeId" type="hidden" />
+    <input asp-for="Gender" type="hidden" />
+    <input asp-for="DateOfBirth" type="hidden" />
+    <input asp-for="DepartmentId" type="hidden" />
+    <input asp-for="DesignationId" type="hidden" />
+    <input asp-for="JoiningDate" type="hidden" />
+    <input asp-for="PhotoPath" type="hidden" />
+    <input asp-for="IsActive" type="hidden" />
+
+    <div class="row">
+
+        <div class="col-md-6">
+            <label>Employee Code</label>
+            <input asp-for="EmployeeCode" class="form-control" />
+        </div>
+
+        <div class="col-md-6">
+            <label>First Name</label>
+            <input asp-for="FirstName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <label>Last Name</label>
+            <input asp-for="LastName" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <label>Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <label>Phone</label>
+            <input asp-for="Phone" class="form-control" />
+        </div>
+
+        <div class="col-md-6 mt-3">
+            <label>Salary</label>
+            <input asp-for="Salary" class="form-control" />
+        </div>
+
+        <div class="col-md-12 mt-3">
+            <label>Address</label>
+            <textarea asp-for="Address" class="form-control"></textarea>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">
+                Update
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </div>
+
+</form>

@@ -1,0 +1,94 @@
+﻿@model HRDepartment.Web.Models.UserViewModel
+
+@{
+    ViewData["Title"] = "Create User";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Add User</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+
+        <label>User Name</label>
+
+        <input asp-for="UserName"
+               class="form-control" />
+
+        <span asp-validation-for="UserName"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Email</label>
+
+        <input asp-for="Email"
+               class="form-control" />
+
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Password</label>
+
+        <input asp-for="Password"
+               type="password"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Role</label>
+
+        <select asp-for="Role"
+                class="form-select">
+
+            <option>Admin</option>
+            <option>HR</option>
+            <option>Manager</option>
+            <option>Employee</option>
+
+        </select>
+
+    </div>
+
+    <div class="form-check mb-3">
+
+        <input asp-for="IsActive"
+               class="form-check-input" />
+
+        <label asp-for="IsActive"
+               class="form-check-label">
+
+            Active
+
+        </label>
+
+    </div>
+
+    <button class="btn btn-success">
+
+        Save
+
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+
+        Cancel
+
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

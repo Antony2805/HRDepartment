@@ -7,6 +7,7 @@ using AutoMapper;
 using HRDepartment.Application.DTOs.Department;
 using HRDepartment.Application.DTOs.Designation;
 using HRDepartment.Application.DTOs.Employee;
+using HRDepartment.Application.DTOs.User;
 using HRDepartment.Domain.Entities;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -37,5 +38,11 @@ public class MappingProfile : Profile
         CreateMap<CreateEmployeeDto, Employee>();
 
         CreateMap<UpdateEmployeeDto, Employee>();
+
+        CreateMap<User, UserDto>();
+
+        CreateMap<CreateUserDto, User>();
+
+        CreateMap<UpdateUserDto, User>();
     }
 }

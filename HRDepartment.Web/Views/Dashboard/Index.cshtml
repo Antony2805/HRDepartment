@@ -1,0 +1,191 @@
+﻿@model HRDepartment.Web.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="fw-bold mb-4">
+
+    Dashboard
+
+</h2>
+
+<div class="row">
+
+    <div class="col-lg-3 mb-4">
+
+        <div class="card dashboard-card bg-primary">
+
+            <div class="card-body">
+
+                <i class="bi bi-people-fill card-icon"></i>
+
+                <h6>Total Employees</h6>
+
+                <h1>@Model.TotalEmployees</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 mb-4">
+
+        <div class="card dashboard-card bg-success">
+
+            <div class="card-body">
+
+                <i class="bi bi-building card-icon"></i>
+
+                <h6>Departments</h6>
+
+                <h1>@Model.TotalDepartments</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 mb-4">
+
+        <div class="card dashboard-card bg-warning">
+
+            <div class="card-body">
+
+                <i class="bi bi-award-fill card-icon"></i>
+
+                <h6>Designations</h6>
+
+                <h1>@Model.TotalDesignations</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 mb-4">
+
+        <div class="card dashboard-card bg-danger">
+
+            <div class="card-body">
+
+                <i class="bi bi-person-lock card-icon"></i>
+
+                <h6>Users</h6>
+
+                <h1>0</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                Recent Employees
+
+            </div>
+
+            <table class="table table-hover mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Code</th>
+
+                        <th>Name</th>
+
+                        <th>Department</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>EMP001</td>
+
+                        <td>Antony</td>
+
+                        <td>HR</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                Active
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card shadow">
+
+            <div class="card-header">
+
+                Quick Actions
+
+            </div>
+
+            <div class="card-body d-grid gap-2">
+
+                <a class="btn btn-primary">
+
+                    Add Employee
+
+                </a>
+
+                <a class="btn btn-success">
+
+                    Add Department
+
+                </a>
+
+                <a class="btn btn-warning">
+
+                    Add Designation
+
+                </a>
+
+                <a class="btn btn-danger">
+
+                    Reports
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
